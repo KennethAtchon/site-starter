@@ -25,13 +25,13 @@ export interface SiteConfig {
     cloudflareToken: string;
   };
   /** Colours for generated share images. Match them to src/styles/global.css. */
-  share: { background: string; ink: string };
+  share: { background: string; ink: string; accent: string };
 }
 
 export const site: SiteConfig = {
   name: "Site Starter",
   url: "https://example.com",
-  description: "An open-source website starter for landing pages, products, blogs and directories.",
+  description: "An open-source starter for landing pages, products, blogs and directories. Write a brief, and your coding agent builds the site.",
   lang: "en",
   author: "Your name",
   nav: [
@@ -39,13 +39,13 @@ export const site: SiteConfig = {
     { label: "Directory", href: "/directory" },
     { label: "Blog", href: "/blog" },
   ],
-  social: [],
+  social: [{ label: "GitHub", href: "https://github.com/KennethAtchon/site-starter" }],
   signup: {
     action: "",
     hidden: { embed: "1" },
-    heading: "Get the next one by email",
-    note: "One email when something new is out. Unsubscribe any time.",
+    heading: "Hear when something new is out",
+    note: "One short email each time. Leave whenever you like.",
   },
   analytics: { cloudflareToken: "" },
-  share: { background: "#d5dbe0", ink: "#101214" },
+  share: { background: "#ffffff", ink: "#18181b", accent: "#1557ff" },
 };

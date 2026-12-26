@@ -1,15 +1,18 @@
 ---
 import { render } from "astro:content";
 import { Image } from "astro:assets";
+import Icon from "../../components/Icon.astro";
+import ProductCard from "../../components/ProductCard.astro";
 import Signup from "../../components/Signup.astro";
 import Base from "../../layouts/Base.astro";
 import { formatPrice, getProducts } from "../../lib/content";
 
 export async function getStaticPaths() {
-  return (await getProducts()).map((product) => ({ params: { id: product.id }, props: { product } }));
+  const products = await getProducts();
+  return products.map((product) => ({ params: { id: product.id }, props: { product, others: products.filter((p) => p.id !== product.id).slice(0, 3) } }));
 }
 
-const { product } = Astro.props;
+const { product, others } = Astro.props;
 const { data } = product;
 const { Content } = await render(product);
 const price = formatPrice(data.price);
@@ -22,28 +25,20 @@ const schema = {
 ---
 
 <Base title={data.name} description={data.description} image={`/og/products/${product.id}.png`} schema={schema}>
-  <article class="wrap py-14">
-    <div class="grid gap-10 md:grid-cols-[1.6fr_1fr]">
-      <div>
-        <h1 class="text-5xl md:text-6xl">{data.name}</h1>
-        <p class="mt-4 max-w-prose text-xl">{data.tagline}</p>
-      </div>
-      <div class="self-end bg-panel p-6">
-        {price && <p class="text-3xl font-semibold">{price}</p>}
-        {data.priceNote && <p>{data.priceNote}</p>}
-        <a href={data.cta.href} class="button mt-4 w-full">{data.cta.label}</a>
-      </div>
-    </div>
-    {data.cover && <Image src={data.cover} alt={data.coverAlt ?? ""} class="mt-10 h-auto w-full" widths={[480, 960, 1440]} sizes="(min-width: 1200px) 1152px, 100vw" loading="eager" fetchpriority="high" />}
-    <div class="mt-12 grid gap-10 md:grid-cols-[1.6fr_1fr]">
-      <div class="copy"><Content /></div>
-      {data.facts.length > 0 && (
-        <aside>
-          <h2 class="pb-3 text-xl">Good to know</h2>
-          <ul>{data.facts.map((fact) => <li class="border-t border-ink py-3">{fact}</li>)}</ul>
-        </aside>
-      )}
+  <article class="wrap grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-10 pt-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_21rem]">
+    {/* First in the page's reading order. On a wide screen it stays beside the text, so the button is never far away. */}
+    <aside class="self-start max-lg:order-2 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1">
+      <h1 class="heading">{data.name}</h1>
+      <p class="mt-2 text-muted">{data.tagline}</p>
+      <p class="mt-6 flex items-baseline gap-2"><span class="text-[2rem] leading-none font-semibold tracking-[-0.04em] tabular-nums">{price}</span>{data.priceNote && <span class="text-[0.9375rem] text-muted">{data.priceNote}</span>}</p>
+      <a href={data.cta.href} class="button mt-6 w-full">{data.cta.label}</a>
+      {data.facts.length > 0 && <ul class="mt-8 grid gap-3.5 border-t pt-7 text-[0.9375rem]">{data.facts.map((fact) => <li class="flex gap-3"><Icon name="check" size={17} class="mt-0.5 text-accent" />{fact}</li>)}</ul>}
+    </aside>
+    <div class="max-lg:contents lg:col-start-1 lg:row-start-1">
+      {data.cover && <Image src={data.cover} alt={data.coverAlt ?? ""} widths={[480, 900, 1500]} sizes="(min-width: 1120px) 720px, 100vw" loading="eager" fetchpriority="high" class="aspect-[4/3] w-full rounded-[1.5rem] object-cover max-lg:order-1" />}
+      <div class="copy max-w-[42rem] max-lg:order-3 lg:mt-14 [&>h2:first-child]:mt-0"><Content /></div>
     </div>
   </article>
+  {others.length > 0 && <section class="wrap mt-28"><h2 class="mb-7 text-[1.5rem] tracking-[-0.026em]">More products</h2><ul class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{others.map((p) => <ProductCard product={p} />)}</ul></section>}
   <Signup source={`product-${product.id}`} />
 </Base>

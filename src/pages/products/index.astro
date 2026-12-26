@@ -1,13 +1,14 @@
 ---
-import ProductRow from "../../components/ProductRow.astro";
+import PageTitle from "../../components/PageTitle.astro";
+import ProductCard from "../../components/ProductCard.astro";
 import Base from "../../layouts/Base.astro";
 import { getProducts } from "../../lib/content";
 const products = await getProducts();
 ---
 
 <Base title="Products" description="Everything available right now, with prices.">
-  <div class="wrap py-14">
-    <h1 class="pb-8 text-5xl">Products</h1>
-    <ul>{products.map((product) => <ProductRow product={product} />)}</ul>
+  <div class="wrap">
+    <PageTitle title="Products" intro="Three sample products, so you can see how yours would look." />
+    <ul class="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">{products.map((product, i) => <ProductCard product={product} eager={i < 3} level="h2" />)}</ul>
   </div>
 </Base>

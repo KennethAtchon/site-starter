@@ -1,5 +1,63 @@
 [
-  { "id": "astro", "name": "Astro", "summary": "Builds the pages into plain HTML.", "href": "https://astro.build", "tags": ["framework"], "sample": true },
-  { "id": "tailwind", "name": "Tailwind CSS", "summary": "Styles, driven by the tokens in global.css.", "href": "https://tailwindcss.com", "tags": ["styling"], "sample": true },
-  { "id": "react", "name": "React", "summary": "Only for the parts that need to be interactive.", "href": "https://react.dev", "tags": ["framework", "interactive"], "sample": true }
+  {
+    "id": "astro",
+    "name": "Astro",
+    "summary": "Turns the pages into plain HTML.",
+    "href": "https://astro.build",
+    "tags": [
+      "framework"
+    ],
+    "sample": true
+  },
+  {
+    "id": "tailwind",
+    "name": "Tailwind CSS",
+    "summary": "Styles the pages from one set of colours and sizes.",
+    "href": "https://tailwindcss.com",
+    "tags": [
+      "styling"
+    ],
+    "sample": true
+  },
+  {
+    "id": "react",
+    "name": "React",
+    "summary": "Runs the parts that move.",
+    "href": "https://react.dev",
+    "tags": [
+      "framework",
+      "interactive"
+    ],
+    "sample": true
+  },
+  {
+    "id": "geist",
+    "name": "Geist",
+    "summary": "The typeface, for text and for code.",
+    "href": "https://vercel.com/font",
+    "tags": [
+      "styling"
+    ],
+    "sample": true
+  },
+  {
+    "id": "satori",
+    "name": "Satori",
+    "summary": "Draws the share image for every product and post.",
+    "href": "https://github.com/vercel/satori",
+    "tags": [
+      "images"
+    ],
+    "sample": true
+  },
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare",
+    "summary": "Puts the finished site online.",
+    "href": "https://developers.cloudflare.com/workers/static-assets/",
+    "tags": [
+      "hosting"
+    ],
+    "sample": true
+  }
 ]

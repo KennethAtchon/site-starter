@@ -2,7 +2,10 @@
 
 A website starter for people who build with coding agents. Write a one-page brief, hand it to your agent, and get a fast static site with the boring parts already done.
 
+![The home page, with a brief beside the coffee shop site made from it](docs/home.png)
+
 **Included**
+- A clean design to start from, in light and dark, that works by keyboard and on a phone
 - Pages for products, a blog and a searchable directory. Delete the ones you don't need.
 - Buy buttons that go to any checkout link (Gumroad, Stripe Payment Links)
 - Email signup that works with any provider that accepts an HTML form

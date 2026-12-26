@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "../lib/content";
+import Icon from "./Icon.astro";
+
+interface Props { posts: CollectionEntry<"posts">[]; level?: "h2" | "h3" }
+const { posts, level: Heading = "h3" } = Astro.props;
+---
+
+<ul class="-mx-5">
+  {posts.map(({ id, data }) => (
+    <li class="relative before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-line last:after:absolute last:after:inset-x-5 last:after:bottom-0 last:after:h-px last:after:bg-line">
+      <a href={`/blog/${id}`} class="group grid gap-x-10 gap-y-1.5 rounded-2xl px-5 py-6 transition-colors hover:bg-subtle md:grid-cols-[10rem_1fr_auto] md:items-baseline">
+        <time datetime={data.date.toISOString()} class="text-[0.875rem] text-muted tabular-nums">{formatDate(data.date)}</time>
+        <div><Heading class="subheading">{data.title}</Heading><p class="mt-1 max-w-[58ch] text-[0.9375rem] text-muted">{data.description}</p></div>
+        <Icon name="arrow" class="-translate-x-1 self-center text-muted opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 max-md:hidden" />
+      </a>
+    </li>
+  ))}
+</ul>

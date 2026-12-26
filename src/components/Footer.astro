@@ -2,12 +2,11 @@
 import { site } from "../site.config";
 ---
 
-<footer class="border-t border-ink">
-  <div class="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 py-6 text-sm">
-    <p>© {new Date().getFullYear()} {site.author}</p>
+<footer class="mt-28 border-t">
+  <div class="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-10 text-[0.875rem] text-muted">
+    <p class="flex items-center gap-2.5"><img src="/favicon.svg" alt="" width="18" height="18" />© {new Date().getFullYear()} {site.author}</p>
     <ul class="flex flex-wrap gap-x-6">
-      {site.social.map(({ label, href }) => <li><a class="underline underline-offset-4" href={href}>{label}</a></li>)}
-      <li><a class="underline underline-offset-4" href="/rss.xml">RSS</a></li>
+      {[...site.nav, ...site.social, { label: "RSS", href: "/rss.xml" }].map(({ label, href }) => <li><a class="inline-flex min-h-9 items-center transition-colors hover:text-ink" href={href}>{label}</a></li>)}
     </ul>
   </div>
 </footer>

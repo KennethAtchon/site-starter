@@ -11,15 +11,9 @@ export default defineConfig({
     plugins: [tailwindcss()],
     ssr: { external: ["@resvg/resvg-js"] },
   },
+  markdown: { shikiConfig: { themes: { light: "github-light-high-contrast", dark: "github-dark" }, defaultColor: false } },
   fonts: [
-    {
-      provider: fontProviders.fontsource(),
-      name: "Inter Tight",
-      cssVariable: "--font-site",
-      weights: [400, 500, 600],
-      styles: ["normal"],
-      subsets: ["latin"],
-      fallbacks: ["system-ui", "sans-serif"],
-    },
+    { provider: fontProviders.fontsource(), name: "Geist", cssVariable: "--font-site", weights: ["400 600"], styles: ["normal"], subsets: ["latin"], fallbacks: ["system-ui", "sans-serif"] },
+    { provider: fontProviders.fontsource(), name: "Geist Mono", cssVariable: "--font-code", weights: ["400 500"], styles: ["normal"], subsets: ["latin"], fallbacks: ["ui-monospace", "monospace"] },
   ],
 });

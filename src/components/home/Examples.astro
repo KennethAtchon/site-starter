@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import halden from "../../assets/home/halden.png";
+import loyly from "../../assets/home/loyly.png";
+import nightShift from "../../assets/home/night-shift.png";
+
+/** The starter's own demo: three briefs and what each could turn into. Delete this file with the home page you replace. */
+const examples = [
+  { id: "shop", tab: "A shop", address: "halden.coffee", image: halden, alt: "A dark green coffee shop site with a large orange tin and the words Dark roast done right",
+    brief: { "Who it's for": "People who take their coffee black.", "What they should do": "Buy the dark roast.", "How it looks": "A coffee tin. Loud, green and orange." } },
+  { id: "directory", tab: "A directory", address: "loyly.guide", image: loyly, alt: "A pale blue contour map with orange pins and a list of saunas",
+    brief: { "Who it's for": "People planning a weekend round a sauna.", "What they should do": "Pick one and go.", "How it looks": "A sea chart, with the list on top." } },
+  { id: "journal", tab: "A journal", address: "nightshift.blog", image: nightShift, alt: "A black journal site with a close-up of the moon and the words The sky is doing more than you think",
+    brief: { "Who it's for": "People who stay up.", "What they should do": "Read one essay, then sign up.", "How it looks": "The moon through a telescope." } },
+];
+---
+
+<div class="examples">
+  <fieldset class="mb-5 flex justify-center">
+    <legend class="sr-only">Pick an example</legend>
+    <div class="flex rounded-full bg-subtle p-1 shadow-[inset_0_0_0_1px_var(--line)]">
+      {examples.map(({ id, tab }, i) => (
+        <label class="flex h-11 cursor-pointer items-center rounded-full px-4 text-[0.875rem] font-medium text-muted transition-[color,background,box-shadow] duration-200 hover:text-ink has-checked:bg-raised has-checked:text-ink has-checked:shadow-[0_0_0_1px_var(--line),var(--shadow-soft)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent sm:h-9">
+          <input type="radio" name="example" id={`example-${id}`} checked={i === 0} class="sr-only" />{tab}
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="overflow-hidden rounded-[1.5rem] bg-subtle p-2 shadow-[0_0_0_1px_var(--line)] md:p-2.5">
+    <div class="grid">
+      {examples.map(({ id, address, image, alt, brief }, i) => (
+        <div data-example={id} class="col-start-1 row-start-1 grid gap-2 max-md:grid-rows-[1fr_auto] md:grid-cols-[17.5rem_minmax(0,1fr)] md:gap-2.5">
+          <div class="flex flex-col rounded-2xl bg-raised p-5 shadow-[0_0_0_1px_var(--line)] md:p-6">
+            <p class="font-mono text-[0.8125rem] text-muted">BRIEF.md</p>
+            <dl class="mt-5 grid gap-5 md:mt-auto md:gap-7">{Object.entries(brief).map(([k, v]) => <div><dt class="text-[0.875rem] text-muted">{k}</dt><dd class="mt-1 text-[1.0625rem] leading-snug font-medium tracking-[-0.015em]">{v}</dd></div>)}</dl>
+          </div>
+          <div class="overflow-hidden rounded-2xl bg-raised shadow-[0_0_0_1px_var(--line)]">
+            <div class="flex h-10 items-center border-b px-4"><span class="mx-auto text-[0.8125rem] text-muted">{address}</span></div>
+            <Image src={image} alt={alt} widths={[640, 1000, 1600, 2000]} sizes="(min-width: 1160px) 820px, 100vw" loading="eager" fetchpriority={i === 0 ? "high" : "low"} class="aspect-[8/5] w-full object-cover object-left" />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Tabs without a script: the checked radio decides which example shows. */
+  [data-example] { opacity: 0; visibility: hidden; transition: opacity 0.35s var(--ease-out), visibility 0.35s; }
+  .examples:has(#example-shop:checked) [data-example="shop"],
+  .examples:has(#example-directory:checked) [data-example="directory"],
+  .examples:has(#example-journal:checked) [data-example="journal"] { opacity: 1; visibility: visible; }
+</style>

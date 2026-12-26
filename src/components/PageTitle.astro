@@ -1,0 +1,6 @@
+---
+interface Props { title: string; intro?: string }
+const { title, intro } = Astro.props;
+---
+
+<header class="pt-14 pb-12 md:pt-20 md:pb-14"><h1 class="title">{title}</h1>{intro && <p class="lead mt-4 max-w-[46ch]">{intro}</p>}</header>

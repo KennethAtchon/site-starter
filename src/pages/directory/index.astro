@@ -1,13 +1,14 @@
 ---
 import DirectoryList from "../../components/DirectoryList";
+import PageTitle from "../../components/PageTitle.astro";
 import Base from "../../layouts/Base.astro";
 import { getListings } from "../../lib/content";
 const listings = (await getListings()).map(({ id, data: { name, summary, href, tags } }) => ({ id, name, summary, href, tags }));
 ---
 
 <Base title="Directory" description="A searchable list, filtered by tag.">
-  <div class="wrap py-14">
-    <h1 class="pb-8 text-5xl">Directory</h1>
+  <div class="wrap">
+    <PageTitle title="Directory" intro="The tools this starter is built with. Swap in your own list." />
     <DirectoryList client:load listings={listings} />
   </div>
 </Base>

@@ -38,6 +38,7 @@ cpSync(from, to, {
   filter: (path) => !skip.has(basename(path)) && !/^\.env(\.(?!example$)|$)/.test(basename(path)),
 });
 rmSync(join(to, "scripts/new-site.ts"));
+rmSync(join(to, "docs"), { recursive: true, force: true });
 // Keeps the MIT notice for the code you copied without licensing your site under it.
 renameSync(join(to, "LICENSE"), join(to, "LICENSE.site-starter"));
 
@@ -59,8 +60,11 @@ edit("package.json", (text) => {
 edit("wrangler.jsonc", (text) => text.replace('"name": "site-starter"', () => `"name": ${JSON.stringify(slug)}`));
 edit("src/site.config.ts", (text) => {
   const named = text.replace('name: "Site Starter"', () => `name: ${JSON.stringify(values.name)}`);
-  return url ? named.replace('url: "https://example.com"', () => `url: ${JSON.stringify(url)}`) : named;
+  // The starter links to its own repository. Yours shouldn't.
+  const own = named.replace(/social: \[.*\],/, "social: [],");
+  return url ? own.replace('url: "https://example.com"', () => `url: ${JSON.stringify(url)}`) : own;
 });
+edit("src/pages/index.astro", (text) => text.replace(/\n *<a href="https:\/\/github\.com[^\n]*View on GitHub<\/a>/, ""));
 writeFileSync(
   join(to, "README.md"),
   `# ${values.name}\n\nBuilt from site-starter. What the site is for: [BRIEF.md](BRIEF.md). How to work on it: [AGENTS.md](AGENTS.md).\n\n\`\`\`bash\nbun dev\nbun run ship-check\n\`\`\`\n`,

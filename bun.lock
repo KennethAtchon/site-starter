@@ -8,7 +8,7 @@
         "@astrojs/react": "^7.1.11",
         "@astrojs/rss": "^4.0.20",
         "@astrojs/sitemap": "^3.7.8",
-        "@fontsource/inter-tight": "^6.0.0",
+        "@fontsource/geist": "^6.0.0",
         "@resvg/resvg-js": "^2.6.2",
         "@tailwindcss/vite": "^4.3.5",
         "astro": "^7.5.3",
@@ -210,7 +210,7 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@fontsource/inter-tight": ["@fontsource/inter-tight@6.0.0", "", {}, "sha512-BX0v5raZh9IoxQOdBEVBAhtcobhHbnlHuPgHvFDl2gh4Y9d4Qz5BllotxgUKok3XJHy+ruVjlQo2lPBKQG02uQ=="],
+    "@fontsource/geist": ["@fontsource/geist@6.0.0", "", {}, "sha512-UEeTsTDYC2wiisdqgYh8pKF269Xzrm5uAa4P33j6bwLiT+Y0726/l8q+mFsofiMhX7dQTTctgcqqQawOkS1Wkw=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

@@ -1,23 +1,52 @@
 ---
 import { site } from "../site.config";
+import Icon from "./Icon.astro";
 const here = Astro.url.pathname;
+const current = (href: string) => (here.startsWith(href) ? "page" : undefined);
 ---
 
-<header class="border-b border-ink">
-  <div class="wrap flex flex-wrap items-center justify-between gap-x-8 py-2">
-    <a href="/" class="py-2.5 font-semibold">{site.name}</a>
-    <nav aria-label="Main">
-      <ul class="flex flex-wrap gap-x-6">
-        {site.nav.map(({ label, href }) => (
-          <li>
-            <a
-              href={href}
-              aria-current={here.startsWith(href) ? "page" : undefined}
-              class="block py-2.5 underline-offset-4 hover:underline aria-[current=page]:underline"
-            >{label}</a>
-          </li>
-        ))}
-      </ul>
+<header class="sticky top-0 z-40 bg-ground/80 backdrop-blur-xl backdrop-saturate-150">
+  <div class="wrap flex h-16 items-center gap-1">
+    <a href="/" class="mr-auto flex min-h-11 items-center gap-2.5 text-[0.9375rem] font-semibold tracking-[-0.015em]"><img src="/favicon.svg" alt="" width="22" height="22" />{site.name}</a>
+    <nav aria-label="Main" class="max-md:hidden">
+      <ul class="flex">{site.nav.map(({ label, href }) => <li><a href={href} aria-current={current(href)} class="flex h-9 items-center rounded-lg px-3 text-[0.875rem] text-muted transition-colors hover:text-ink aria-[current=page]:text-ink">{label}</a></li>)}</ul>
+    </nav>
+    <button type="button" data-theme-switch aria-label="Dark theme" aria-pressed="false" class="ml-1 grid size-11 cursor-pointer place-items-center rounded-lg text-muted transition-colors hover:text-ink md:size-9"><Icon name="moon" class="dark-hide" /><Icon name="sun" class="light-hide" /></button>
+    {/* The browser's own popover: opens, closes on Escape or a click outside, with no script. */}
+    <button type="button" popovertarget="menu" aria-label="Menu" aria-expanded="false" class="-mr-3 grid size-11 cursor-pointer place-items-center rounded-lg md:hidden"><Icon name="menu" size={20} /></button>
+    <nav id="menu" popover aria-label="Menu" class="panel fixed inset-x-5 top-[4.5rem] m-0 w-auto p-2 text-ink shadow-lift md:hidden">
+      <ul>{site.nav.map(({ label, href }) => <li><a href={href} aria-current={current(href)} class="flex min-h-12 items-center rounded-xl px-4 text-[1.0625rem] font-medium aria-[current=page]:bg-subtle">{label}</a></li>)}</ul>
     </nav>
   </div>
+  <div class="edge h-px bg-line"></div>
 </header>
+
+<style>
+  /* The line under the header appears once you scroll. */
+  @supports (animation-timeline: scroll()) {
+    .edge { opacity: 0; animation: show linear forwards; animation-timeline: scroll(); animation-range: 0 60px; }
+    @keyframes show { to { opacity: 1; } }
+  }
+  :global([data-shade="dark"]) :global(.dark-hide), :global([data-shade="light"]) :global(.light-hide) { display: none; }
+</style>
+<script is:inline>
+  {
+    const root = document.documentElement;
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    const toggle = document.querySelector("[data-theme-switch]");
+    const show = () => {
+      root.dataset.shade = root.dataset.theme || (system.matches ? "dark" : "light");
+      toggle.setAttribute("aria-pressed", root.dataset.shade === "dark");
+    };
+    show();
+    system.addEventListener("change", show);
+    toggle.addEventListener("click", () => {
+      const next = root.dataset.shade === "dark" ? "light" : "dark";
+      // Choosing what the device already uses goes back to following it.
+      if (next === (system.matches ? "dark" : "light")) { delete root.dataset.theme; localStorage.removeItem("theme"); }
+      else { root.dataset.theme = next; localStorage.setItem("theme", next); }
+      show();
+    });
+    document.getElementById("menu").addEventListener("toggle", (event) => document.querySelector("[popovertarget=menu]").setAttribute("aria-expanded", event.newState === "open"));
+  }
+</script>

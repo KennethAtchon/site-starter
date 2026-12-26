@@ -1,17 +1,20 @@
 ---
 import { render } from "astro:content";
+import Icon from "../../components/Icon.astro";
 import Signup from "../../components/Signup.astro";
 import Base from "../../layouts/Base.astro";
 import { formatDate, getPosts } from "../../lib/content";
 import { site } from "../../site.config";
 
 export async function getStaticPaths() {
-  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { id: post.id }, props: { post, next: posts.length > 1 ? posts[(i + 1) % posts.length] : undefined } }));
 }
 
-const { post } = Astro.props;
+const { post, next } = Astro.props;
 const { data } = post;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const sections = headings.filter((h) => h.depth === 2);
 const schema = {
   "@type": "BlogPosting",
   headline: data.title,
@@ -23,12 +26,25 @@ const schema = {
 ---
 
 <Base title={data.title} description={data.description} image={`/og/blog/${post.id}.png`} type="article" schema={schema}>
-  <article class="wrap py-14">
-    <header class="max-w-3xl pb-10">
-      <h1 class="text-4xl md:text-5xl">{data.title}</h1>
-      <p class="mt-4"><time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>{data.updated && ` (updated ${formatDate(data.updated)})`}</p>
+  <article class="wrap grid grid-cols-[minmax(0,1fr)] gap-x-16 pt-14 md:pt-20 lg:grid-cols-[minmax(0,41rem)_1fr]">
+    <header class="pb-10 md:pb-12">
+      <p class="mb-5 text-[0.9375rem] text-muted"><time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>{data.updated && `, updated ${formatDate(data.updated)}`}</p>
+      <h1 class="title">{data.title}</h1>
+      <p class="lead mt-5">{data.description}</p>
     </header>
-    <div class="copy"><Content /></div>
+    <div class="copy border-t pt-10 lg:col-start-1 [&>h2:first-child]:mt-0"><Content /></div>
+    {sections.length > 2 && (
+      <nav aria-label="On this page" class="col-start-2 row-start-2 hidden lg:block">
+        <div class="sticky top-28 ml-6 border-l pl-6 text-[0.875rem]"><p class="mb-2 font-medium">On this page</p><ul>{sections.map((h) => <li><a href={`#${h.slug}`} class="block py-1.5 text-muted transition-colors hover:text-ink">{h.text}</a></li>)}</ul></div>
+      </nav>
+    )}
   </article>
+  {next && (
+    <div class="wrap mt-20">
+      <a href={`/blog/${next.id}`} class="group flex items-center justify-between gap-6 rounded-[1.25rem] bg-subtle p-7 shadow-[inset_0_0_0_1px_var(--line)] transition-colors hover:bg-[color-mix(in_srgb,var(--subtle),var(--ink)_4%)] md:p-9 lg:max-w-[41rem]">
+        <span><span class="text-[0.875rem] text-muted">Read next</span><span class="subheading mt-1 block">{next.data.title}</span></span><Icon name="arrow" class="transition-transform group-hover:translate-x-1" />
+      </a>
+    </div>
+  )}
   <Signup source={`post-${post.id}`} />
 </Base>

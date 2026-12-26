@@ -11,17 +11,14 @@ const id = `email-${source}`;
 ---
 
 {action ? (
-  <section class="bg-ink text-ground">
-    <div class="wrap grid gap-6 py-14 md:grid-cols-2 md:items-end">
-      <div>
-        <h2 class="text-3xl">{heading}</h2>
-        <p class="mt-2 max-w-md">{note}</p>
-      </div>
+  <section class="wrap mt-28">
+    <div class="grid items-center gap-8 rounded-[1.75rem] bg-subtle p-8 md:grid-cols-2 md:p-14">
+      <div><h2 class="heading">{heading}</h2><p class="mt-3 text-muted">{note}</p></div>
       {/* A plain form post on purpose: providers may show a CAPTCHA or a fixable error on their own page. */}
       <form action={action} method="post">
-        <label for={id} class="block pb-1.5 font-medium">Email address</label>
-        <div class="flex flex-wrap gap-2">
-          <input id={id} type="email" name="email" autocomplete="email" required class="min-h-11 min-w-0 flex-1 basis-56 bg-panel px-3 text-ink" />
+        <label for={id} class="mb-2 block text-[0.875rem] font-medium">Email address</label>
+        <div class="flex gap-2 max-sm:flex-col">
+          <input id={id} type="email" name="email" autocomplete="email" placeholder="you@example.com" required class="field" />
           <button type="submit" class="button">Sign up</button>
         </div>
         {Object.entries(hidden).map(([name, value]) => <input type="hidden" name={name} value={value} />)}
@@ -30,7 +27,5 @@ const id = `email-${source}`;
     </div>
   </section>
 ) : import.meta.env.DEV && (
-  <p class="wrap my-10 border-2 border-dashed border-accent p-4">
-    Email signup is hidden until <code>signup.action</code> is set in <code>src/site.config.ts</code>. Only you can see this note.
-  </p>
+  <p class="wrap mt-28"><span class="block rounded-2xl border border-dashed p-6 text-[0.9375rem] text-muted">Email signup shows here once <code class="font-mono text-ink">signup.action</code> is set in <code class="font-mono text-ink">src/site.config.ts</code>. Only you can see this note.</span></p>
 )}

@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { formatPrice } from "../lib/content";
+
+interface Props { product: CollectionEntry<"products">; eager?: boolean; level?: "h2" | "h3" }
+const { product: { id, data }, eager = false, level: Heading = "h3" } = Astro.props;
+---
+
+<li>
+  <a href={`/products/${id}`} class="group block rounded-[1.25rem]">
+    <div class="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-subtle after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--line)]">
+      {data.cover && <Image src={data.cover} alt={data.coverAlt ?? ""} widths={[420, 720, 1100]} sizes="(min-width: 1120px) 357px, (min-width: 640px) 45vw, 100vw" loading={eager ? "eager" : "lazy"} class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]" />}
+    </div>
+    <div class="mt-4 flex items-baseline justify-between gap-4">
+      <Heading class="subheading">{data.name}</Heading>
+      <p class="text-[0.9375rem] tabular-nums">{formatPrice(data.price) ?? data.priceNote}</p>
+    </div>
+    <p class="mt-1 text-[0.9375rem] text-muted">{data.tagline}</p>
+  </a>
+</li>

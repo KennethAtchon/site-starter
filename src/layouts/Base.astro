@@ -42,14 +42,19 @@ const token = site.analytics.cloudflareToken;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+    {/* Runs before anything is drawn, so a chosen theme never flashes the other one first. */}
+    <script is:inline>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
     <Font cssVariable="--font-site" preload />
+    <Font cssVariable="--font-code" />
     {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify({ "@context": "https://schema.org", ...schema }).replace(/</g, "\\u003c")} />}
     {token && import.meta.env.PROD && (
       <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token })} />
     )}
   </head>
-  <body class="flex min-h-dvh flex-col font-sans text-base leading-relaxed antialiased">
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-panel focus:p-3">Skip to content</a>
+  <body class="flex min-h-dvh flex-col font-sans text-[1.0625rem] leading-[1.55] tracking-[-0.008em] antialiased">
+    <a href="#main" class="button button-small sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50">Skip to content</a>
     <Header />
     <main id="main" class="flex-1"><slot /></main>
     <Footer />

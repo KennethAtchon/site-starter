@@ -1,69 +1,97 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* The whole look hangs off these tokens. Give every new site its own. */
-@theme {
-  --color-ground: #d5dbe0;
-  --color-panel: #ffffff;
-  --color-ink: #101214;
-  --color-muted: #47505a;
-  --color-line: #aab4bd;
-  --color-accent: #c8180d;
-  --color-accent-ink: #ffffff;
+/*
+ * The look lives in these tokens. Change them first: a new accent, ground and font already make a different site.
+ * Each colour has a light and a dark value.
+ */
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#ffffff, #0b0b0c);
+  --subtle: light-dark(#f7f7f8, #131315);
+  --raised: light-dark(#ffffff, #18181b);
+  --ink: light-dark(#18181b, #f0f0f2);
+  --muted: light-dark(#5f5f68, #a3a3ad);
+  --line: light-dark(rgb(15 15 25 / 0.1), rgb(255 255 255 / 0.11));
+  --accent: light-dark(#1557ff, #84a5ff);
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
 @theme inline {
   --font-sans: var(--font-site);
+  --font-mono: var(--font-code);
+  --color-ground: var(--ground);
+  --color-subtle: var(--subtle);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --shadow-soft: 0 1px 2px rgb(10 10 20 / 0.05), 0 2px 6px -1px rgb(10 10 20 / 0.05);
+  --shadow-lift: 0 1px 1px rgb(10 10 20 / 0.03), 0 8px 16px -6px rgb(10 10 20 / 0.08), 0 28px 56px -20px rgb(10 10 20 / 0.18);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @layer base {
-  html {
-    background: var(--color-ground);
-    color: var(--color-ink);
-    scroll-padding-top: 5rem;
-  }
-  h1, h2, h3 {
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
-    text-wrap: balance;
-  }
-  :focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 3px;
-  }
+  html { background: var(--ground); color: var(--ink); scroll-padding-top: 6rem; scrollbar-gutter: stable; }
+  body { font-feature-settings: "ss01", "cv11"; text-rendering: optimizeLegibility; }
+  *, ::before, ::after { border-color: var(--line); }
+  h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 }
 
-@utility wrap {
-  width: min(100% - 2.5rem, 72rem);
-  margin-inline: auto;
-}
+@utility wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+
+/* Type sizes. Bigger text gets tighter, the way it's set in print. */
+@utility display { font-size: clamp(2.75rem, 1.4rem + 5.4vw, 5rem); line-height: 1; letter-spacing: -0.052em; }
+@utility title { font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.5rem); line-height: 1.04; letter-spacing: -0.043em; }
+@utility heading { font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.375rem); line-height: 1.12; letter-spacing: -0.034em; }
+@utility subheading { font-size: 1.1875rem; line-height: 1.3; letter-spacing: -0.018em; font-weight: 600; }
+@utility lead { font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); line-height: 1.5; letter-spacing: -0.014em; color: var(--muted); }
+
 @utility button {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  padding: 0.6rem 1.25rem;
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-  font-weight: 600;
-  &:hover { background: var(--color-ink); color: var(--color-ground); }
+  display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem; padding: 0 1.125rem; border-radius: 0.75rem;
+  background: var(--ink); color: var(--ground); font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.008em; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 1px 2px rgb(10 10 20 / 0.2), inset 0 1px 0 rgb(255 255 255 / 0.16); transition: background 0.15s, scale 0.15s, box-shadow 0.15s;
+  &:hover { background: color-mix(in srgb, var(--ink) 86%, var(--ground)); }
+  &:active { scale: 0.98; }
+}
+@utility button-quiet {
+  background: var(--raised); color: var(--ink); box-shadow: 0 0 0 1px var(--line), var(--shadow-soft);
+  &:hover { background: var(--subtle); }
+}
+@utility button-small { min-height: 2.25rem; padding-inline: 0.875rem; border-radius: 0.625rem; font-size: 0.875rem; }
+
+/* A panel with a hairline edge that stays crisp on any background */
+@utility panel { border-radius: 1.25rem; background: var(--raised); box-shadow: 0 0 0 1px var(--line), var(--shadow-soft); }
+@utility field {
+  min-height: 2.75rem; width: 100%; border-radius: 0.75rem; background: var(--raised); padding-inline: 0.875rem; box-shadow: 0 0 0 1px var(--line), var(--shadow-soft); transition: box-shadow 0.15s;
+  &::placeholder { color: var(--muted); }
+  &:focus { outline: none; box-shadow: 0 0 0 1.5px var(--accent), 0 0 0 5px color-mix(in srgb, var(--accent) 16%, transparent); }
 }
 
-/* Markdown text (blog posts, product details) */
+/* Markdown: posts and product details */
 @utility copy {
-  @apply prose prose-lg max-w-prose;
-  --tw-prose-body: var(--color-ink);
-  --tw-prose-headings: var(--color-ink);
-  --tw-prose-bold: var(--color-ink);
-  --tw-prose-links: var(--color-ink);
-  --tw-prose-code: var(--color-ink);
-  --tw-prose-counters: var(--color-ink);
-  --tw-prose-bullets: var(--color-ink);
-  & :not(pre) > code {
-    padding: 0.1em 0.3em;
-    background: var(--color-panel);
-    font-weight: 500;
-    overflow-wrap: anywhere;
-    &::before, &::after { content: none; }
-  }
+  @apply prose max-w-none;
+  --tw-prose-body: var(--ink); --tw-prose-headings: var(--ink); --tw-prose-bold: var(--ink); --tw-prose-links: var(--ink); --tw-prose-code: var(--ink);
+  --tw-prose-counters: var(--muted); --tw-prose-bullets: var(--muted); --tw-prose-hr: var(--line); --tw-prose-quotes: var(--ink); --tw-prose-quote-borders: var(--accent); --tw-prose-th-borders: var(--line); --tw-prose-td-borders: var(--line);
+  font-size: 1.0625rem; line-height: 1.7;
+  & h2 { margin: 2.6em 0 0.7em; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.026em; font-weight: 600; }
+  & h3 { font-size: 1.1875rem; letter-spacing: -0.018em; font-weight: 600; }
+  & a { font-weight: 500; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); text-underline-offset: 3px; transition: text-decoration-color 0.15s; &:hover { text-decoration-color: currentColor; } }
+  & :not(pre) > code { padding: 0.15em 0.4em; border-radius: 0.4em; background: var(--subtle); box-shadow: inset 0 0 0 1px var(--line); font-size: 0.86em; font-weight: 450; overflow-wrap: anywhere; &::before, &::after { content: none; } }
+  & pre { overflow-x: auto; margin-block: 1.6em; padding: 1.1rem 1.25rem; border-radius: 1rem; background: var(--subtle) !important; box-shadow: inset 0 0 0 1px var(--line); font-size: 0.875rem; line-height: 1.7; }
+}
+/* Code follows the theme too */
+.astro-code, .astro-code span { color: light-dark(var(--shiki-light), var(--shiki-dark)) !important; }
+
+/* Pages fade into each other. The browser does it, so there's no script. */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 0.18s; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

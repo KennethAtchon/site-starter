@@ -1,48 +1,45 @@
 ---
-import ProductRow from "../components/ProductRow.astro";
+import Examples from "../components/home/Examples.astro";
+import Included from "../components/home/Included.astro";
+import Icon from "../components/Icon.astro";
+import PostList from "../components/PostList.astro";
+import ProductCard from "../components/ProductCard.astro";
 import Signup from "../components/Signup.astro";
 import Base from "../layouts/Base.astro";
-import { formatDate, getPosts, getProducts } from "../lib/content";
+import { getPosts, getProducts } from "../lib/content";
 import { site } from "../site.config";
 
-const products = await getProducts();
+const products = (await getProducts()).slice(0, 3);
 const posts = (await getPosts()).slice(0, 3);
 ---
 
 <Base schema={{ "@type": "WebSite", name: site.name, url: site.url, description: site.description }}>
-  <section class="wrap grid items-end gap-10 py-14 md:grid-cols-[1.2fr_1fr] md:py-20">
-    <div>
-      <h1 class="text-5xl md:text-6xl">Write the brief. Get a real website.</h1>
-      <p class="mt-6 max-w-prose text-lg">Pages, products, posts, a directory, email signup and share images are already wired up. You bring the idea, the words and a look of its own.</p>
-      <a href="/blog/start-here" class="button mt-8">Start a new site</a>
+  <section class="wrap pt-16 text-center md:pt-24">
+    <h1 class="display mx-auto max-w-[13ch]">Write the brief. Get a real website.</h1>
+    <p class="lead mx-auto mt-6 max-w-[36ch] md:max-w-[44ch]">A clean starting point for people who build with coding agents. The plumbing is done, and the look is yours.</p>
+    <div class="mt-9 flex flex-wrap justify-center gap-3">
+      <a href="/blog/start-here" class="button">Start a site</a>
+      <a href="https://github.com/KennethAtchon/site-starter" class="button button-quiet">View on GitHub</a>
     </div>
-    <pre class="overflow-x-auto bg-panel p-5 text-[13px] leading-7 whitespace-pre-wrap md:p-6 md:text-sm"><code>bun run new ../my-site --name "My Site"
-cd ../my-site
-# fill in BRIEF.md, then ask your agent
-# to build the site in it
-bun dev</code></pre>
+  </section>
+  <section class="wrap mt-16 md:mt-20" aria-label="Examples"><Examples /></section>
+
+  <section class="wrap mt-28 md:mt-36">
+    <h2 class="title mb-12 max-w-[16ch]">The dull parts are already done</h2>
+    <Included />
   </section>
 
   {products.length > 0 && (
-    <section class="bg-panel">
-      <div class="wrap py-14">
-        <h2 class="pb-6 text-3xl">Products</h2>
-        <ul>{products.map((product) => <ProductRow product={product} />)}</ul>
-      </div>
+    <section class="wrap mt-28 md:mt-36">
+      <div class="mb-10 flex items-end justify-between gap-6"><h2 class="title">Products</h2><a href="/products" class="group flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium">All products<Icon name="arrow" size={16} class="transition-transform group-hover:translate-x-0.5" /></a></div>
+      <ul class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{products.map((product) => <ProductCard product={product} />)}</ul>
     </section>
   )}
 
   {posts.length > 0 && (
-    <section class="wrap py-14">
-      <h2 class="pb-6 text-3xl">From the blog</h2>
-      <ul>
-        {posts.map(({ id, data }) => (
-          <li class="grid gap-x-8 border-t border-ink py-4 md:grid-cols-[12rem_1fr]">
-            <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
-            <a class="font-medium underline underline-offset-4" href={`/blog/${id}`}>{data.title}</a>
-          </li>
-        ))}
-      </ul>
+    <section class="wrap mt-28 md:mt-36">
+      <div class="mb-8 flex items-end justify-between gap-6"><h2 class="title">Guides</h2><a href="/blog" class="group flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium">All guides<Icon name="arrow" size={16} class="transition-transform group-hover:translate-x-0.5" /></a></div>
+      <PostList posts={posts} />
     </section>
   )}
   <Signup source="home" />
