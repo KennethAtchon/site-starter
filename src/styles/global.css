@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* The whole look hangs off these tokens. Give every new site its own. */
+@theme {
+  --color-ground: #d5dbe0;
+  --color-panel: #ffffff;
+  --color-ink: #101214;
+  --color-muted: #47505a;
+  --color-line: #aab4bd;
+  --color-accent: #c8180d;
+  --color-accent-ink: #ffffff;
+}
+@theme inline {
+  --font-sans: var(--font-site);
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    scroll-padding-top: 5rem;
+  }
+  h1, h2, h3 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@utility wrap {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+@utility button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.25rem;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 600;
+  &:hover { background: var(--color-ink); color: var(--color-ground); }
+}
+
+/* Markdown text (blog posts, product details) */
+@utility copy {
+  @apply prose prose-lg max-w-prose;
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-links: var(--color-ink);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-counters: var(--color-ink);
+  --tw-prose-bullets: var(--color-ink);
+  & :not(pre) > code {
+    padding: 0.1em 0.3em;
+    background: var(--color-panel);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    &::before, &::after { content: none; }
+  }
+}

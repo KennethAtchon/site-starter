@@ -1,0 +1,36 @@
+---
+import { site } from "../site.config";
+
+interface Props {
+  /** Sent to the provider as a tag, so you can see which page brought people in. */
+  source: string;
+}
+const { source } = Astro.props;
+const { action, hidden, heading, note } = site.signup;
+const id = `email-${source}`;
+---
+
+{action ? (
+  <section class="bg-ink text-ground">
+    <div class="wrap grid gap-6 py-14 md:grid-cols-2 md:items-end">
+      <div>
+        <h2 class="text-3xl">{heading}</h2>
+        <p class="mt-2 max-w-md">{note}</p>
+      </div>
+      {/* A plain form post on purpose: providers may show a CAPTCHA or a fixable error on their own page. */}
+      <form action={action} method="post">
+        <label for={id} class="block pb-1.5 font-medium">Email address</label>
+        <div class="flex flex-wrap gap-2">
+          <input id={id} type="email" name="email" autocomplete="email" required class="min-h-11 min-w-0 flex-1 basis-56 bg-panel px-3 text-ink" />
+          <button type="submit" class="button">Sign up</button>
+        </div>
+        {Object.entries(hidden).map(([name, value]) => <input type="hidden" name={name} value={value} />)}
+        <input type="hidden" name="tag" value={source} />
+      </form>
+    </div>
+  </section>
+) : import.meta.env.DEV && (
+  <p class="wrap my-10 border-2 border-dashed border-accent p-4">
+    Email signup is hidden until <code>signup.action</code> is set in <code>src/site.config.ts</code>. Only you can see this note.
+  </p>
+)}

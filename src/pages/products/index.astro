@@ -1,0 +1,13 @@
+---
+import ProductRow from "../../components/ProductRow.astro";
+import Base from "../../layouts/Base.astro";
+import { getProducts } from "../../lib/content";
+const products = await getProducts();
+---
+
+<Base title="Products" description="Everything available right now, with prices.">
+  <div class="wrap py-14">
+    <h1 class="pb-8 text-5xl">Products</h1>
+    <ul>{products.map((product) => <ProductRow product={product} />)}</ul>
+  </div>
+</Base>

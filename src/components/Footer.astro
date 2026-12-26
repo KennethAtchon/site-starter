@@ -1,0 +1,13 @@
+---
+import { site } from "../site.config";
+---
+
+<footer class="border-t border-ink">
+  <div class="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 py-6 text-sm">
+    <p>© {new Date().getFullYear()} {site.author}</p>
+    <ul class="flex flex-wrap gap-x-6">
+      {site.social.map(({ label, href }) => <li><a class="underline underline-offset-4" href={href}>{label}</a></li>)}
+      <li><a class="underline underline-offset-4" href="/rss.xml">RSS</a></li>
+    </ul>
+  </div>
+</footer>

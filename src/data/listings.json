@@ -1,0 +1,5 @@
+[
+  { "id": "astro", "name": "Astro", "summary": "Builds the pages into plain HTML.", "href": "https://astro.build", "tags": ["framework"], "sample": true },
+  { "id": "tailwind", "name": "Tailwind CSS", "summary": "Styles, driven by the tokens in global.css.", "href": "https://tailwindcss.com", "tags": ["styling"], "sample": true },
+  { "id": "react", "name": "React", "summary": "Only for the parts that need to be interactive.", "href": "https://react.dev", "tags": ["framework", "interactive"], "sample": true }
+]

@@ -1,0 +1,34 @@
+---
+import { render } from "astro:content";
+import Signup from "../../components/Signup.astro";
+import Base from "../../layouts/Base.astro";
+import { formatDate, getPosts } from "../../lib/content";
+import { site } from "../../site.config";
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const schema = {
+  "@type": "BlogPosting",
+  headline: data.title,
+  description: data.description,
+  datePublished: data.date.toISOString(),
+  dateModified: (data.updated ?? data.date).toISOString(),
+  author: { "@type": "Person", name: site.author },
+};
+---
+
+<Base title={data.title} description={data.description} image={`/og/blog/${post.id}.png`} type="article" schema={schema}>
+  <article class="wrap py-14">
+    <header class="max-w-3xl pb-10">
+      <h1 class="text-4xl md:text-5xl">{data.title}</h1>
+      <p class="mt-4"><time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>{data.updated && ` (updated ${formatDate(data.updated)})`}</p>
+    </header>
+    <div class="copy"><Content /></div>
+  </article>
+  <Signup source={`post-${post.id}`} />
+</Base>
